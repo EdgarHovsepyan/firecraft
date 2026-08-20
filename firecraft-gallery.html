@@ -162,7 +162,7 @@ html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
     <h1>Fire<span>craft</span></h1>
     <div class="row">
       <p class="lede">One brand, three surfaces. Real photography graded to the coal light, painted art for the rest: the launch site, the ordering app and the native concept, shown live, next to the palette, the type and the full board.</p>
-      <dl class="facts"><div><dt>Surfaces</dt><dd>3</dd></div><div><dt>Dishes</dt><dd>27</dd></div><div><dt>Photos</dt><dd>20</dd></div><div><dt>Delivery</dt><dd>25<small> MIN</small></dd></div></dl>
+      <dl class="facts"><div><dt>Surfaces</dt><dd>3</dd></div><div><dt>Dishes</dt><dd>27</dd></div><div><dt>Photos</dt><dd>27</dd></div><div><dt>Delivery</dt><dd>25<small> MIN</small></dd></div></dl>
     </div>
   </div>
 </header>
@@ -212,11 +212,11 @@ html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
 
 <section id="gallery">
   <div class="wrap">
-    <div class="sec-head"><h2>Shot and painted</h2><p>Real photography where it earns its place, graded to the coal light. Everything else is drawn in-canvas from a seed, so it renders the same on every device. Click any tile to see it large; New batch repaints the generated set.</p></div>
+    <div class="sec-head"><h2>Shot and painted</h2><p>Real photography where it earns its place, graded to the coal light. Everything else is drawn in-canvas from a seed, so it renders the same on every device. Click any tile to see it large.</p></div>
     <div class="tools" role="group" aria-label="Filter">
       <button class="chip" data-cat="all" aria-pressed="true">Everything <span class="mono" style="font-size:10px;opacity:.6">31</span></button>
       <button class="chip" data-cat="spit">Off the spit</button><button class="chip" data-cat="plates">Plates</button><button class="chip" data-cat="coals">From the coals</button><button class="chip" data-cat="sauce">Sauces</button><button class="chip" data-cat="drink">Drink</button><button class="chip" data-cat="sweet">Sweet</button><button class="chip" data-cat="story">Stories</button>
-      <button class="chip ghost" id="reseed">New batch ↻</button>
+      
     </div>
     <div class="gal" id="gal"></div>
   </div>
@@ -385,6 +385,8 @@ const PHOTOS = {
   chips:34466116, fries:5779487, aub:11601078, turshi:8599636,
   s1:5899669, sea:33469209, lem:31428126, cof:27860686, beer:1267681,
   gata:5217715, apri:4963778,
+  chick:5704254, hall:8954474, onion:11710530, s2:35375008, s3:18674114, s4:7366073, tan:1435446,
+  'story-spit':37030068, 'st-stack':37030068,
   'story-combo':8960427, 'story-chef':1309071,
   'st-fire':35160053, 'st-coals':1309071,
   'scr-fc-hero':15060447, 'scr-fc-offer':8960427, 'scr-fc-live':35160053,
@@ -421,7 +423,7 @@ function build(){
 }
 build();
 document.querySelectorAll('.tools .chip[data-cat]').forEach(c => c.addEventListener('click', () => { filter = c.dataset.cat; document.querySelectorAll('.tools .chip[data-cat]').forEach(x => x.setAttribute('aria-pressed', x === c)); gal.querySelectorAll('.tile').forEach(tl => tl.classList.toggle('hidden', filter !== 'all' && ITEMS[tl.dataset.i].cat !== filter)); }));
-document.getElementById('reseed').addEventListener('click', () => { batch++; build(); });
+
 // lightbox
 const lb = document.getElementById('lb'); let cur = 0, lastFocus = null;
 const visible = () => [...gal.querySelectorAll('.tile:not(.hidden)')].map(t => Number(t.dataset.i));
