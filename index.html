@@ -136,6 +136,7 @@ footer{padding:48px 0 60px;border-top:1px solid var(--line);font-family:var(--mo
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
+.tile img,.lb img{filter:sepia(.14) saturate(1.08) contrast(1.04) brightness(.93)}
 /* branded scrollbars */
 html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
 *{scrollbar-width:thin;scrollbar-color:#2E3338 transparent}
@@ -160,8 +161,8 @@ html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
     <p class="k" style="margin-bottom:22px">Design gallery · Yerevan · 2026</p>
     <h1>Fire<span>craft</span></h1>
     <div class="row">
-      <p class="lede">One brand, three surfaces, no photographs. The launch site, the ordering app and the native concept, shown live, next to the palette, the type and every dish the generator paints.</p>
-      <dl class="facts"><div><dt>Surfaces</dt><dd>3</dd></div><div><dt>Dishes</dt><dd>27</dd></div><div><dt>Photos</dt><dd>0</dd></div><div><dt>Delivery</dt><dd>25<small> MIN</small></dd></div></dl>
+      <p class="lede">One brand, three surfaces. Real photography graded to the coal light, painted art for the rest: the launch site, the ordering app and the native concept, shown live, next to the palette, the type and the full board.</p>
+      <dl class="facts"><div><dt>Surfaces</dt><dd>3</dd></div><div><dt>Dishes</dt><dd>27</dd></div><div><dt>Photos</dt><dd>20</dd></div><div><dt>Delivery</dt><dd>25<small> MIN</small></dd></div></dl>
     </div>
   </div>
 </header>
@@ -211,7 +212,7 @@ html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
 
 <section id="gallery">
   <div class="wrap">
-    <div class="sec-head"><h2>Every dish, painted</h2><p>No stock photography anywhere in the system. Each image is drawn in-canvas from a seed: coal bed, glow, stack, char, grain. Same seed, same picture, on every device. Click one to see it large.</p></div>
+    <div class="sec-head"><h2>Shot and painted</h2><p>Real photography where it earns its place, graded to the coal light. Everything else is drawn in-canvas from a seed, so it renders the same on every device. Click any tile to see it large; New batch repaints the generated set.</p></div>
     <div class="tools" role="group" aria-label="Filter">
       <button class="chip" data-cat="all" aria-pressed="true">Everything <span class="mono" style="font-size:10px;opacity:.6">31</span></button>
       <button class="chip" data-cat="spit">Off the spit</button><button class="chip" data-cat="plates">Plates</button><button class="chip" data-cat="coals">From the coals</button><button class="chip" data-cat="sauce">Sauces</button><button class="chip" data-cat="drink">Drink</button><button class="chip" data-cat="sweet">Sweet</button><button class="chip" data-cat="story">Stories</button>
@@ -226,7 +227,7 @@ html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
     <div class="sec-head"><h2>Rules of the house</h2><p>What keeps the three surfaces one thing.</p></div>
     <div class="rules">
       <div><b>Numbers over adjectives</b><p>Never "delicious". 620°C, 60 layers, 25 minutes, 02:00. If a sentence could sit on any restaurant's site, it goes.</p></div>
-      <div><b>Build the art</b><p>All imagery is generated in the browser. Real photography drops in later by swapping one function; nothing else changes.</p></div>
+      <div><b>One grade, one kitchen</b><p>Free Pexels photography sits next to in-browser painted art. A single warm grade, sepia over higher contrast, keeps both in the same coal light.</p></div>
       <div><b>Motion is state</b><p>Ease-out, 180 to 320 ms, transform and opacity. Press scales to .96. Reduced motion collapses everything to a crossfade.</p></div>
       <div><b>Order in 90 seconds</b><p>One primary action per screen, reachable with a thumb. Cart, delivery threshold and rider position are always readable.</p></div>
       <div><b>Three languages, one table</b><p>hy / ru / en from a single string table; the display face swaps for Armenian, prices stay in ֏ everywhere.</p></div>
@@ -235,7 +236,7 @@ html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
   </div>
 </section>
 
-<footer class="wrap"><span>Firecraft · Fire · Crafted · Food · Kentron, Yerevan</span><span>All imagery generated in-browser · no photography</span></footer>
+<footer class="wrap"><span>Firecraft · Fire · Crafted · Food · Kentron, Yerevan</span><span>Photography: <a href="https://www.pexels.com" rel="noopener">Pexels</a> · generated art painted in-browser</span></footer>
 
 <div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Image">
   <button class="x" id="lb-x" aria-label="Close"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 1l12 12M13 1L1 13" stroke="#EFE8E0" stroke-width="1.6"/></svg></button>
@@ -376,6 +377,20 @@ function paint(id, kind, tone, W, H){
   grain(ctx, W, H, r, Math.round(W * H / 90), .08);
   return ART[key] = c.toDataURL('image/webp', .86);
 }
+/* real photography (Pexels free license) - graded to the coal light by CSS; painted art covers the rest */
+const PX = (id, w) => 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=' + w;
+const PHOTOS = {
+  fc:5848057, lamb:5837196, urfa:18574183, dbl:15060447,
+  box:12557546, rice:9738983, lula:31249644, ribs:1327393, green:28635476,
+  chips:34466116, fries:5779487, aub:11601078, turshi:8599636,
+  s1:5899669, sea:33469209, lem:31428126, cof:27860686, beer:1267681,
+  gata:5217715, apri:4963778,
+  'story-combo':8960427, 'story-chef':1309071,
+  'st-fire':35160053, 'st-coals':1309071,
+  'scr-fc-hero':15060447, 'scr-fc-offer':8960427, 'scr-fc-live':35160053,
+  'scr-fc-pop-1':5848057, 'scr-fc-pop-2':5837196, 'scr-fc-pop-3':18574183
+};
+const photoOf = (key, w = 480) => PHOTOS[key] ? PX(PHOTOS[key], w) : null;
 
 const CATS = {spit:'wrap', plates:'plate', coals:'coal', sauce:'sauce', drink:'drink', sweet:'sweet'};
 const CATN = {spit:'Off the spit', plates:'Plates', coals:'From the coals', sauce:'Sauces', drink:'Drink', sweet:'Sweet', story:'Story'};
@@ -391,7 +406,7 @@ const ITEMS = [
 const fmt = n => n.toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' ֏';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 let batch = 0;
-const src = (it, big) => { const w = it.size === 'wide' ? 720 : 360, h = it.size === 'tall' ? 560 : it.size === 'wide' ? 400 : 260; return paint(it.id + (batch ? '#' + batch : ''), it.kind, it.tone, big ? w * 2 : w, big ? h * 2 : h); };
+const src = (it, big) => { const ph = photoOf(it.id, big ? 1400 : 640); if (ph) return ph; const w = it.size === 'wide' ? 720 : 360, h = it.size === 'tall' ? 560 : it.size === 'wide' ? 400 : 260; return paint(it.id + (batch ? '#' + batch : ''), it.kind, it.tone, big ? w * 2 : w, big ? h * 2 : h); };
 const gal = document.getElementById('gal');
 let filter = 'all';
 function build(){

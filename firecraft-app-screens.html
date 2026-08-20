@@ -63,6 +63,7 @@ body:not(.offer) .offer{display:none}
 @media (max-width:1100px){.page{padding:48px 24px 72px}h1{font-size:clamp(48px,11vw,80px)}}
 @media (max-width:460px){.board{gap:32px}.scale{width:calc(100vw - 48px);height:calc((100vw - 48px) * 874 / 402)}.scale .dev{transform:scale(calc((100vw - 48px) / 402));transform-origin:top left}}
 
+.slot img{filter:sepia(.14) saturate(1.08) contrast(1.04) brightness(.93)}
 /* branded scrollbars */
 html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
 *{scrollbar-width:thin;scrollbar-color:#2E3338 transparent}
@@ -250,7 +251,7 @@ html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
     </figure>
   </div>
 
-  <p class="foot">Every frame is painted in-browser from a seeded generator, no photography. Drop your own doner shots straight onto the screens to replace them.</p>
+  <p class="foot">Frames mix Pexels photography with seeded in-browser painting, all under one warm grade. Drop your own doner shots straight onto the screens to replace them.</p>
 </div>
 
 <script>
@@ -386,6 +387,20 @@ function paint(id, kind, tone, W, H){
   grain(ctx, W, H, r, Math.round(W * H / 90), .08);
   return ART[key] = c.toDataURL('image/webp', .86);
 }
+/* real photography (Pexels free license) - graded to the coal light by CSS; painted art covers the rest */
+const PX = (id, w) => 'https://images.pexels.com/photos/' + id + '/pexels-photo-' + id + '.jpeg?auto=compress&cs=tinysrgb&w=' + w;
+const PHOTOS = {
+  fc:5848057, lamb:5837196, urfa:18574183, dbl:15060447,
+  box:12557546, rice:9738983, lula:31249644, ribs:1327393, green:28635476,
+  chips:34466116, fries:5779487, aub:11601078, turshi:8599636,
+  s1:5899669, sea:33469209, lem:31428126, cof:27860686, beer:1267681,
+  gata:5217715, apri:4963778,
+  'story-combo':8960427, 'story-chef':1309071,
+  'st-fire':35160053, 'st-coals':1309071,
+  'scr-fc-hero':15060447, 'scr-fc-offer':8960427, 'scr-fc-live':35160053,
+  'scr-fc-pop-1':5848057, 'scr-fc-pop-2':5837196, 'scr-fc-pop-3':18574183
+};
+const photoOf = (key, w = 480) => PHOTOS[key] ? PX(PHOTOS[key], w) : null;
 
 // category tiles (home screen)
 const CAT_TILES = [['D','Doner',true],['P','Plates'],['C','Coals'],['S','Sauce'],['B','Drink']];
@@ -399,7 +414,7 @@ document.getElementById('lines').insertAdjacentHTML('afterbegin', LINES.map(([n,
 document.querySelectorAll('.slot[data-art]').forEach(el => {
   const [kind, id, tone] = el.dataset.art.split(':');
   const r = el.getBoundingClientRect(); const W = Math.max(160, Math.round(r.width) * 2), H = Math.max(120, Math.round(r.height) * 2);
-  const img = new Image(); img.alt = ''; img.src = paint('scr-' + id, kind, Number(tone), Math.min(W, 1200), Math.min(H, 1200)); el.prepend(img);
+  const img = new Image(); img.alt = ''; img.src = photoOf('scr-' + id, 900) || paint('scr-' + id, kind, Number(tone), Math.min(W, 1200), Math.min(H, 1200)); el.prepend(img);
   // drop your own photo onto any frame
   el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag'); });
   el.addEventListener('dragleave', () => el.classList.remove('drag'));
