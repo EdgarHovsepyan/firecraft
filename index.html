@@ -9,6 +9,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Manrope:wght@400;500;600;700&family=Space+Mono:wght@400;700&family=Noto+Sans+Armenian:wght@500;700;900&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;d.classList.add('fonts-wait');
+function go(){if(d.classList.contains('fonts-in')||!d.classList.contains('fonts-wait'))return;d.classList.remove('fonts-wait');d.classList.add('fonts-in');setTimeout(function(){d.classList.remove('fonts-in')},1800)}
+try{
+  if(document.fonts&&document.fonts.load){
+    Promise.all([
+      document.fonts.load('900 1em "Big Shoulders Display"'),
+      document.fonts.load('700 1em "Space Mono"'),
+      document.fonts.load('400 1em Manrope'),
+      document.fonts.load('900 1em "Noto Sans Armenian"')
+    ]).then(go,go);
+  }else{go()}
+}catch(e){go()}
+setTimeout(go,900);
+})();
+</script>
+<noscript><style>.fonts-wait h1,.fonts-wait h2,.fonts-wait h3{opacity:1!important}</style></noscript>
+
 <style>
 :root{--void:#08090A;--soot:#101214;--char:#191C1F;--char-3:#141719;--slate:#4C5257;--ash:#8A9196;--stone:#EFE8E0;--tuff:#D8A48F;--ember:#F0832F;--hot:#FFB761;--coal:#C1360F;--ink:#17110B;--line:rgba(255,255,255,.08);
   --display:'Big Shoulders Display','Noto Sans Armenian',sans-serif;--body:'Manrope','Noto Sans Armenian',sans-serif;--mono:'Space Mono',monospace;--out:cubic-bezier(.16,1,.3,1)}
@@ -137,6 +155,12 @@ footer{padding:48px 0 60px;border-top:1px solid var(--line);font-family:var(--mo
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition-duration:.01ms!important}html{scroll-behavior:auto}}
 
 .tile img,.lb img{filter:sepia(.14) saturate(1.08) contrast(1.04) brightness(.93)}
+
+/* font-swap guard: display type fades in once loaded, never flashes fallback */
+.fonts-wait h1,.fonts-wait h2,.fonts-wait h3,.fonts-wait .facts dd,.fonts-wait figcaption,.fonts-wait .kicker,.fonts-wait .k{opacity:0}
+.fonts-in h1,.fonts-in h2,.fonts-in h3,.fonts-in .facts dd{animation:fontIn .5s cubic-bezier(.16,1,.3,1) both}
+.fonts-in .kicker,.fonts-in .k,.fonts-in figcaption{animation:fontIn .4s ease-out both}
+@keyframes fontIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* branded scrollbars */
 html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
 *{scrollbar-width:thin;scrollbar-color:#2E3338 transparent}
@@ -214,7 +238,7 @@ html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
   <div class="wrap">
     <div class="sec-head"><h2>Shot and painted</h2><p>Real photography where it earns its place, graded to the coal light. Everything else is drawn in-canvas from a seed, so it renders the same on every device. Click any tile to see it large.</p></div>
     <div class="tools" role="group" aria-label="Filter">
-      <button class="chip" data-cat="all" aria-pressed="true">Everything <span class="mono" style="font-size:10px;opacity:.6">31</span></button>
+      <button class="chip" data-cat="all" aria-pressed="true">Everything <span class="mono" style="font-size:10px;opacity:.6">30</span></button>
       <button class="chip" data-cat="spit">Off the spit</button><button class="chip" data-cat="plates">Plates</button><button class="chip" data-cat="coals">From the coals</button><button class="chip" data-cat="sauce">Sauces</button><button class="chip" data-cat="drink">Drink</button><button class="chip" data-cat="sweet">Sweet</button><button class="chip" data-cat="story">Stories</button>
       
     </div>
@@ -386,7 +410,7 @@ const PHOTOS = {
   s1:5899669, sea:33469209, lem:31428126, cof:27860686, beer:1267681,
   gata:5217715, apri:4963778,
   chick:5704254, hall:8954474, onion:11710530, s2:35375008, s3:18674114, s4:7366073, tan:1435446,
-  'story-spit':37030068, 'st-stack':37030068,
+  'story-spit':37030068, 'st-stack':37030068, 'story-wheel':35160053,
   'story-combo':8960427, 'story-chef':1309071,
   'st-fire':35160053, 'st-coals':1309071,
   'scr-fc-hero':15060447, 'scr-fc-offer':8960427, 'scr-fc-live':35160053,
@@ -403,7 +427,7 @@ const ITEMS = [
   ['s1','sauce','Matsun garlic',300,'Thick yoghurt, raw garlic, lemon',0],['s2','sauce','Ember tomato',300,'Fire-roasted, smoked paprika, vinegar',1],['s3','sauce','Pomegranate chili',350,'Narsharab, urfa flake, sesame',2],['s4','sauce','Walnut zhoug',350,'Coriander, green chili, toasted walnut',3],
   ['tan','drink','Tan, salted',700,'House matsun, mineral water, mint',0,'tall'],['sea','drink','Sea-buckthorn soda',900,'Pressed in-house, lightly bitter',1],['lem','drink','Apricot lemonade',900,'Dried apricot, lemon, tarragon',2],['cof','drink','Armenian coffee',600,'Sand-brewed, cardamom optional',3,'tall'],['beer','drink','Draught beer',1100,'Local lager, 0.4',4],
   ['gata','sweet','Gata soft serve',1300,'Burnt-butter ice cream, gata crumb, honey',0],['apri','sweet','Grilled apricots',1500,'Off the coals, matsun cream, walnut brittle',1],
-  ['st-stack','story','Sixty layers',0,'Cross-section of spit no. 2 at 06:00',0,'tall','stack'],['st-fire','story','The wall',0,'620°C, seen from the counter',0,'wide','fire'],['st-coals','story','Coal bed',0,'Where the sides cook',0,'','coals'],['st-wheel','story','The spit wheel',0,'One spin a day',0,'','wheel']
+  ['st-stack','story','Sixty layers',0,'Cross-section of spit no. 2 at 06:00',0,'tall','stack'],['st-fire','story','The wall',0,'620°C, seen from the counter',0,'wide','fire'],['st-coals','story','Coal bed',0,'Where the sides cook',0,'','coals']
 ].map(([id, cat, name, price, desc, tone, size, kind]) => ({id, cat, name, price, desc, tone, size:size || '', kind:kind || CATS[cat]}));
 const fmt = n => n.toLocaleString('fr-FR').replace(/[  ]/g, ' ') + ' ֏';
 const esc = s => String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

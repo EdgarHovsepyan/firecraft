@@ -9,6 +9,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Noto+Sans+Armenian:wght@500;700&display=swap" rel="stylesheet">
+<script>
+(function(){var d=document.documentElement;d.classList.add('fonts-wait');
+function go(){if(d.classList.contains('fonts-in')||!d.classList.contains('fonts-wait'))return;d.classList.remove('fonts-wait');d.classList.add('fonts-in');setTimeout(function(){d.classList.remove('fonts-in')},1800)}
+try{
+  if(document.fonts&&document.fonts.load){
+    Promise.all([
+      document.fonts.load('900 1em "Big Shoulders Display"'),
+      document.fonts.load('700 1em "Space Mono"'),
+      document.fonts.load('400 1em Manrope'),
+      document.fonts.load('900 1em "Noto Sans Armenian"')
+    ]).then(go,go);
+  }else{go()}
+}catch(e){go()}
+setTimeout(go,900);
+})();
+</script>
+<noscript><style>.fonts-wait h1,.fonts-wait h2,.fonts-wait h3{opacity:1!important}</style></noscript>
+
 <style>
 :root{--ember:#F0832F;--hot:#FFB761;--coal:#C1360F;--stone:#EFE8E0;--ash:#8A9196;--slate:#4C5257;--tuff:#D8A48F;--soot:#101214;--ink:#17110B;
   --display:'Big Shoulders Display',sans-serif;--body:'Manrope',-apple-system,sans-serif;--mono:'Space Mono',monospace;--arm:'Noto Sans Armenian',sans-serif}
@@ -64,6 +82,12 @@ body:not(.offer) .offer{display:none}
 @media (max-width:460px){.board{gap:32px}.scale{width:calc(100vw - 48px);height:calc((100vw - 48px) * 874 / 402)}.scale .dev{transform:scale(calc((100vw - 48px) / 402));transform-origin:top left}}
 
 .slot img{filter:sepia(.14) saturate(1.08) contrast(1.04) brightness(.93)}
+
+/* font-swap guard: display type fades in once loaded, never flashes fallback */
+.fonts-wait h1,.fonts-wait h2,.fonts-wait h3,.fonts-wait .facts dd,.fonts-wait figcaption,.fonts-wait .kicker,.fonts-wait .k{opacity:0}
+.fonts-in h1,.fonts-in h2,.fonts-in h3,.fonts-in .facts dd{animation:fontIn .5s cubic-bezier(.16,1,.3,1) both}
+.fonts-in .kicker,.fonts-in .k,.fonts-in figcaption{animation:fontIn .4s ease-out both}
+@keyframes fontIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 /* branded scrollbars */
 html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
 *{scrollbar-width:thin;scrollbar-color:#2E3338 transparent}
@@ -396,7 +420,7 @@ const PHOTOS = {
   s1:5899669, sea:33469209, lem:31428126, cof:27860686, beer:1267681,
   gata:5217715, apri:4963778,
   chick:5704254, hall:8954474, onion:11710530, s2:35375008, s3:18674114, s4:7366073, tan:1435446,
-  'story-spit':37030068, 'st-stack':37030068,
+  'story-spit':37030068, 'st-stack':37030068, 'story-wheel':35160053,
   'story-combo':8960427, 'story-chef':1309071,
   'st-fire':35160053, 'st-coals':1309071,
   'scr-fc-hero':15060447, 'scr-fc-offer':8960427, 'scr-fc-live':35160053,
