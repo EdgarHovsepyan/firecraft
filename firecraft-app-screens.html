@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FIRECRAFT — App · four screens</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 176 208'%3E%3Cpath d='M88 4c8 34 32 44 38 74 7 33-8 56-30 68 9-19 6-36-5-45 3 22-6 37-19 45-22-11-38-30-36-56 2-22 15-34 21-49 3 18 11 25 15 20-4-19-2-40 16-57z' fill='%23F0832F'/%3E%3C/svg%3E">
+<meta name="description" content="Four screens of the FIRECRAFT app: browse, build a doner off the spit, pay, watch it carve.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&family=Noto+Sans+Armenian:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ember:#F0832F;--hot:#FFB761;--coal:#C1360F;--stone:#EFE8E0;--ash:#8A9196;--slate:#4C5257;--tuff:#D8A48F;--soot:#101214;--ink:#17110B;
+  --display:'Big Shoulders Display',sans-serif;--body:'Manrope',-apple-system,sans-serif;--mono:'Space Mono',monospace;--arm:'Noto Sans Armenian',sans-serif}
+*{box-sizing:border-box}
+body{margin:0;background:#0A0B0C;color:var(--stone);font-family:var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--ember);text-decoration:none}a:hover{color:var(--hot)}
+p{margin:0}
+.page{position:relative;min-height:100vh;padding:72px 64px 96px;background:radial-gradient(90% 60% at 22% 4%,rgba(240,131,47,.20),rgba(10,11,12,0) 62%),radial-gradient(70% 50% at 84% 30%,rgba(193,54,15,.18),rgba(10,11,12,0) 60%),#0A0B0C;overflow:hidden}
+.grain{position:absolute;inset:0;pointer-events:none;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:220px 220px}
+.head{position:relative;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:28px;max-width:1720px;margin:0 auto 56px}
+.kicker{margin:0 0 14px;font-family:var(--mono);font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:var(--ember)}
+h1{margin:0;font-family:var(--display);font-weight:900;font-size:clamp(56px,8vw,96px);line-height:.86;letter-spacing:-.015em;text-transform:uppercase;color:var(--stone)}
+h1 span{color:var(--slate)}
+.lede{margin:20px 0 0;max-width:56ch;font-size:17px;line-height:1.6;color:rgba(239,232,224,.66);text-wrap:pretty}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(120px,auto));gap:1px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.09);margin:0}
+.facts div{background:var(--soot);padding:18px 22px}
+.facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.facts dd{margin:0;font-family:var(--display);font-weight:900;font-size:34px;line-height:.9;color:var(--stone)}
+.facts dd small{font-size:16px;color:var(--ember)}
+.controls{position:relative;display:flex;flex-wrap:wrap;gap:10px 22px;max-width:1720px;margin:-28px auto 40px;font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.controls label{display:inline-flex;align-items:center;gap:10px;cursor:pointer;user-select:none}
+.controls input{appearance:none;width:34px;height:20px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;margin:0;transition:background .16s ease;cursor:pointer}
+.controls input::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;border-radius:999px;background:var(--ash);transition:transform .16s cubic-bezier(.16,1,.3,1),background .16s ease}
+.controls input:checked{background:var(--ember)}
+.controls input:checked::after{transform:translateX(14px);background:var(--ink)}
+.controls input:focus-visible{outline:2px solid var(--ember);outline-offset:2px}
+.board{position:relative;display:flex;flex-wrap:wrap;gap:56px 40px;justify-content:center;max-width:1780px;margin:0 auto}
+figure{margin:0;display:flex;flex-direction:column;gap:20px}
+figcaption{font-family:var(--mono);font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--ash)}
+figcaption b{font-weight:400;color:var(--ember)}
+.foot{position:relative;max-width:1720px;margin:64px auto 0;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--slate)}
+/* iOS device */
+.dev{width:402px;height:874px;border-radius:48px;overflow:hidden;position:relative;background:#000;box-shadow:0 40px 80px rgba(0,0,0,.18),0 0 0 1px rgba(0,0,0,.12);font-family:-apple-system,system-ui,sans-serif}
+.dev .island{position:absolute;top:11px;left:50%;transform:translateX(-50%);width:126px;height:37px;border-radius:24px;background:#000;z-index:50}
+.dev .status{position:absolute;top:0;left:0;right:0;z-index:20;display:flex;gap:154px;align-items:center;justify-content:center;padding:21px 24px 19px}
+.dev .status .t{flex:1;height:22px;display:flex;align-items:center;justify-content:center;padding-top:1.5px;font-weight:590;font-size:17px;line-height:22px;color:#fff}
+.dev .status .ic{flex:1;height:22px;display:flex;align-items:center;justify-content:center;gap:7px;padding-top:1px;padding-right:1px}
+.dev .home{position:absolute;bottom:0;left:0;right:0;z-index:60;height:34px;display:flex;justify-content:center;align-items:flex-end;padding-bottom:8px;pointer-events:none}
+.dev .home i{width:139px;height:5px;border-radius:100px;background:rgba(255,255,255,.7)}
+.scr{position:relative;height:100%;overflow:hidden;font-family:var(--body);color:var(--stone)}
+/* slots */
+.slot{position:relative;overflow:hidden;background:#141719}
+.slot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.slot.drag::after{content:"";position:absolute;inset:0;border:2px dashed var(--ember);border-radius:inherit;background:rgba(240,131,47,.18)}
+.mono{font-family:var(--mono)}
+.arm{font-family:var(--arm);font-weight:500;font-size:13px;color:var(--tuff);margin:8px 0 0}
+body:not(.armenian) .arm{display:none}
+body:not(.offer) .offer{display:none}
+@keyframes emberFloat{0%{transform:translateY(0);opacity:0}20%{opacity:.9}100%{transform:translateY(-190px);opacity:0}}
+.ember{position:absolute;border-radius:999px;pointer-events:none;animation:emberFloat 6s linear infinite}
+@media (prefers-reduced-motion:reduce){.ember{animation:none;opacity:.6}}
+@media (max-width:1100px){.page{padding:48px 24px 72px}h1{font-size:clamp(48px,11vw,80px)}}
+@media (max-width:460px){.board{gap:32px}.scale{width:calc(100vw - 48px);height:calc((100vw - 48px) * 874 / 402)}.scale .dev{transform:scale(calc((100vw - 48px) / 402));transform-origin:top left}}
+
+/* branded scrollbars */
+html{scrollbar-width:thin;scrollbar-color:#2E3338 #0A0B0C}
+*{scrollbar-width:thin;scrollbar-color:#2E3338 transparent}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-corner{background:transparent}
+::-webkit-scrollbar-thumb{background:#2E3338;border-radius:8px;border:2px solid #0A0B0C}
+::-webkit-scrollbar-thumb:hover{background:rgba(240,131,47,.65)}
+</style>
+</head>
+<body class="armenian offer">
+<div class="page">
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="head">
+    <div>
+      <p class="kicker">Firecraft — Fire · Crafted · Food · Yerevan</p>
+      <h1>Order the fire<br><span>from your pocket.</span></h1>
+      <p class="lede">Four screens of the Firecraft app: browse, build a doner off the spit, pay, watch it carve. Dark glass over coal light, the same palette as the site.</p>
+    </div>
+    <dl class="facts">
+      <div><dt>Bestseller</dt><dd>DONER</dd></div>
+      <div><dt>Delivery</dt><dd>25<small> MIN</small></dd></div>
+      <div><dt>Open till</dt><dd>02:00</dd></div>
+    </dl>
+  </header>
+
+  <div class="controls" aria-label="Board options">
+    <label><input type="checkbox" id="opt-arm" checked> Armenian lines</label>
+    <label><input type="checkbox" id="opt-offer" checked> Tonight's offer</label>
+    <span style="opacity:.6">Frames are generated in-browser · drop your own photo on any frame to replace it</span>
+  </div>
+
+  <div class="board">
+
+    <!-- ============ 1. HOME ============ -->
+    <figure>
+      <div class="scale"><div class="dev">
+        <div class="island"></div>
+        <div class="status"><div class="t">9:41</div><div class="ic">
+          <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx=".7" fill="#fff"/><rect x="4.8" y="5" width="3.2" height="7" rx=".7" fill="#fff"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx=".7" fill="#fff"/><rect x="14.4" y="0" width="3.2" height="12" rx=".7" fill="#fff"/></svg>
+          <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill="#fff"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z" fill="#fff"/><circle cx="8.5" cy="10.5" r="1.5" fill="#fff"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#fff" stroke-opacity=".35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill="#fff" fill-opacity=".4"/></svg>
+        </div></div>
+        <div class="scr" style="display:flex;flex-direction:column;gap:11px;padding:58px 20px 92px;background:radial-gradient(120% 52% at 50% 0%,rgba(240,131,47,.22),rgba(16,18,20,0) 64%),radial-gradient(90% 40% at 100% 46%,rgba(193,54,15,.14),rgba(16,18,20,0) 60%),#101214">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px">
+            <div style="width:42px;height:42px;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(14px);display:grid;place-items:center"><svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 1h16M0 6h11M0 11h16" stroke="#EFE8E0" stroke-width="1.6"/></svg></div>
+            <div style="display:flex;align-items:center;gap:10px">
+              <div style="text-align:right"><p class="mono" style="font-size:9px;letter-spacing:.2em;text-transform:uppercase;color:#8A9196">Deliver to</p><p style="margin:2px 0 0;font-size:12.5px;font-weight:700">Amiryan St 12</p></div>
+              <span style="width:42px;height:42px;border-radius:999px;display:grid;place-items:center;background:radial-gradient(circle at 50% 28%,rgba(255,183,97,.45),rgba(193,54,15,.55));border:1px solid rgba(255,183,97,.45);font-family:var(--display);font-weight:900;font-size:17px;line-height:1;color:#17110B">A</span>
+            </div>
+          </div>
+          <div>
+            <p class="mono" style="margin:0 0 8px;font-size:10px;letter-spacing:.22em;text-transform:uppercase;color:#8A9196">Good evening, Alex</p>
+            <h2 style="margin:0;font-family:var(--display);font-weight:900;font-size:41px;line-height:.86;letter-spacing:-.01em;text-transform:uppercase">Carved off<br><span style="color:#F0832F">the flame.</span></h2>
+            <p class="arm">Կրակից կտրված դոներ</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;padding:0 14px;height:46px;border-radius:16px;background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.09);backdrop-filter:blur(16px)">
+            <svg width="15" height="15" viewBox="0 0 15 15" aria-hidden="true"><circle cx="6.4" cy="6.4" r="5.2" stroke="#8A9196" stroke-width="1.5" fill="none"/><path d="M10.4 10.4L14 14" stroke="#8A9196" stroke-width="1.5"/></svg>
+            <span style="flex:1;font-size:14px;color:#8A9196">Search doner, plates, sauces</span>
+            <svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path d="M0 2h16M0 10h16" stroke="#F0832F" stroke-width="1.5"/><circle cx="5" cy="2" r="2.2" fill="#101214" stroke="#F0832F" stroke-width="1.5"/><circle cx="11" cy="10" r="2.2" fill="#101214" stroke="#F0832F" stroke-width="1.5"/></svg>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(5,1fr);gap:8px" id="cats"></div>
+          <div class="offer" style="position:relative;display:flex;align-items:stretch;gap:12px;padding:16px;border-radius:22px;overflow:hidden;background:linear-gradient(110deg,rgba(25,28,31,.92),rgba(193,54,15,.30));border:1px solid rgba(240,131,47,.28);box-shadow:0 24px 50px rgba(0,0,0,.5)">
+            <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:6px">
+              <span class="mono" style="font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#FFB761">Tonight only · till 02:00</span>
+              <p style="font-family:var(--display);font-weight:900;font-size:30px;line-height:.88;text-transform:uppercase">Double stack<br><span style="color:#F0832F">combo</span></p>
+              <div style="display:flex;align-items:center;gap:8px;margin-top:2px"><span class="mono" style="padding:7px 14px;border-radius:999px;background:#F0832F;color:#17110B;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase">Order now</span><span class="mono" style="font-size:11px;letter-spacing:.1em">−20%</span></div>
+            </div>
+            <div class="slot" data-art="wrap:dbl:5" style="width:116px;height:116px;flex:none;border-radius:16px"></div>
+          </div>
+          <div style="display:flex;align-items:baseline;justify-content:space-between"><h3 style="margin:0;font-family:var(--display);font-weight:700;font-size:24px;text-transform:uppercase;letter-spacing:.01em">Popular now</h3><span class="mono" style="font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#F0832F">View all</span></div>
+          <div style="display:flex;gap:12px;margin:0 -20px;padding:0 20px 4px;overflow:hidden">
+            <div style="flex:none;width:158px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)">
+              <div class="slot" data-art="wrap:fc:0" style="height:92px"><span class="mono" style="position:absolute;top:8px;left:8px;padding:4px 8px;border-radius:999px;background:rgba(193,54,15,.9);font-size:8px;letter-spacing:.12em;text-transform:uppercase;color:#EFE8E0;z-index:1">Bestseller</span></div>
+              <div style="padding:11px 12px 13px"><p style="font-size:13.5px;font-weight:700;line-height:1.25">The Firecraft</p><p class="mono" style="margin:3px 0 0;font-size:9px;letter-spacing:.08em;color:#8A9196">Beef · sumac onion</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><span class="mono" style="font-size:13px;color:#F0832F">2 900 ֏</span><span style="width:26px;height:26px;border-radius:9px;background:#F0832F;color:#17110B;display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1">+</span></div></div>
+            </div>
+            <div style="flex:none;width:158px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)">
+              <div class="slot" data-art="wrap:lamb:1" style="height:92px"></div>
+              <div style="padding:11px 12px 13px"><p style="font-size:13.5px;font-weight:700;line-height:1.25">Ararat Lamb</p><p class="mono" style="margin:3px 0 0;font-size:9px;letter-spacing:.08em;color:#8A9196">Apricot glaze · mint</p>
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-top:10px"><span class="mono" style="font-size:13px;color:#F0832F">3 400 ֏</span><span style="width:26px;height:26px;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);display:grid;place-items:center;font-weight:800;font-size:15px;line-height:1;color:#EFE8E0">+</span></div></div>
+            </div>
+            <div style="flex:none;width:158px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09)"><div class="slot" data-art="wrap:urfa:3" style="height:92px"></div></div>
+          </div>
+          <div style="position:absolute;left:20px;right:20px;bottom:26px;display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 18px 14px;border-radius:22px;background:rgba(20,22,24,.82);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(20px)">
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#F0832F"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 8l7-6 7 6v7a1.5 1.5 0 0 1-1.5 1.5h-11A1.5 1.5 0 0 1 2 15z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="mono" style="font-size:8.5px;letter-spacing:.1em;text-transform:uppercase">Home</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#8A9196"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 1l7 3v6c0 4-3.2 6.2-7 7-3.8-.8-7-3-7-7V4z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="mono" style="font-size:8.5px;letter-spacing:.1em;text-transform:uppercase">Offers</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#8A9196"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 5h12l-1 11H4z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 5V3.6A2.5 2.5 0 0 1 11.5 3.6V5" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="mono" style="font-size:8.5px;letter-spacing:.1em;text-transform:uppercase">Orders</span></div>
+            <div style="display:flex;flex-direction:column;align-items:center;gap:5px;color:#8A9196"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M9 15.5S1.5 11.2 1.5 6.4A3.9 3.9 0 0 1 9 4.6a3.9 3.9 0 0 1 7.5 1.8c0 4.8-7.5 9.1-7.5 9.1z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span class="mono" style="font-size:8.5px;letter-spacing:.1em;text-transform:uppercase">Saved</span></div>
+          </div>
+        </div>
+        <div class="home"><i></i></div>
+      </div></div>
+      <figcaption><b>01</b> — Home · coal light, glass cards</figcaption>
+    </figure>
+
+    <!-- ============ 2. ITEM DETAIL ============ -->
+    <figure>
+      <div class="scale"><div class="dev">
+        <div class="island"></div>
+        <div class="status"><div class="t">9:41</div><div class="ic"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx=".7" fill="#fff"/><rect x="4.8" y="5" width="3.2" height="7" rx=".7" fill="#fff"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx=".7" fill="#fff"/><rect x="14.4" y="0" width="3.2" height="12" rx=".7" fill="#fff"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill="#fff"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z" fill="#fff"/><circle cx="8.5" cy="10.5" r="1.5" fill="#fff"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#fff" stroke-opacity=".35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill="#fff" fill-opacity=".4"/></svg></div></div>
+        <div class="scr" style="display:flex;flex-direction:column;background:#101214">
+          <div class="slot" data-art="fire:hero:0" style="position:absolute;inset:0 0 auto 0;height:340px"></div>
+          <div style="position:absolute;inset:0 0 auto 0;height:340px;pointer-events:none;background:radial-gradient(90% 60% at 50% 34%,rgba(240,131,47,.30),rgba(16,18,20,0) 66%),linear-gradient(180deg,rgba(16,18,20,.72),rgba(16,18,20,0) 34%,rgba(16,18,20,.95))"></div>
+          <div style="position:relative;display:flex;align-items:center;justify-content:space-between;padding:56px 20px 0">
+            <div style="width:42px;height:42px;border-radius:999px;background:rgba(20,22,24,.6);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(14px);display:grid;place-items:center"><svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1L1.5 7.5l6 6.5" stroke="#EFE8E0" stroke-width="1.8" fill="none"/></svg></div>
+            <div style="width:42px;height:42px;border-radius:999px;background:rgba(193,54,15,.85);border:1px solid rgba(255,183,97,.4);display:grid;place-items:center"><svg width="16" height="15" viewBox="0 0 18 16" aria-hidden="true"><path d="M9 15S1.5 10.7 1.5 5.9A3.9 3.9 0 0 1 9 4.1a3.9 3.9 0 0 1 7.5 1.8C16.5 10.7 9 15 9 15z" fill="#EFE8E0"/></svg></div>
+          </div>
+          <div style="position:relative;margin-top:200px;flex:1;display:flex;flex-direction:column;gap:13px;padding:20px 20px 98px;border-radius:30px 30px 0 0;background:rgba(21,24,26,.92);border:1px solid rgba(255,255,255,.09);border-bottom:0;backdrop-filter:blur(24px)">
+            <div>
+              <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px"><span class="mono" style="padding:5px 11px;border-radius:999px;background:rgba(193,54,15,.9);font-size:9px;letter-spacing:.14em;text-transform:uppercase">Very hot</span><span class="mono" style="padding:5px 11px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#8A9196">Spit no. 2</span></div>
+              <div style="display:flex;align-items:flex-end;justify-content:space-between;gap:14px"><h2 style="margin:0;font-family:var(--display);font-weight:900;font-size:36px;line-height:.88;text-transform:uppercase">The<br>Firecraft</h2><span class="mono" style="font-size:22px;color:#F0832F;white-space:nowrap">2 900 ֏</span></div>
+              <div class="mono" style="display:flex;align-items:center;gap:14px;margin-top:10px;font-size:11px;letter-spacing:.08em;color:#8A9196"><span style="color:#FFB761">★ 4.9</span><span>217 orders</span><span>·</span><span>620°C</span></div>
+              <p style="margin:9px 0 0;font-size:13px;line-height:1.45;color:rgba(239,232,224,.66);text-wrap:pretty">Charcoal beef shoulder, sumac onion, ember tomato, matsun-garlic, carved into tonir lavash. The one to judge us on.</p>
+            </div>
+            <div><p class="mono" style="margin:0 0 10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A9196">Serve it</p>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px"><span style="padding:10px 4px;text-align:center;border-radius:13px;background:rgba(240,131,47,.14);border:1px solid #F0832F;font-size:12.5px;font-weight:700;color:#FFB761">In lavash</span><span style="padding:10px 4px;text-align:center;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);font-size:12.5px;color:rgba(239,232,224,.8)">On a plate</span><span style="padding:10px 4px;text-align:center;border-radius:13px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);font-size:12.5px;color:rgba(239,232,224,.8)">Box + fries</span></div></div>
+            <div><p class="mono" style="margin:0 0 10px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A9196">Add to the carve</p>
+              <div style="display:flex;flex-direction:column;gap:8px">
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)"><span style="font-size:14px">Extra meat, 80g <span class="mono" style="font-size:11px;color:#8A9196">+900 ֏</span></span><span style="width:44px;height:26px;border-radius:999px;background:#F0832F;position:relative;flex:none"><span style="position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:999px;background:#17110B"></span></span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)"><span style="font-size:14px">Melted cheese <span class="mono" style="font-size:11px;color:#8A9196">+400 ֏</span></span><span style="width:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.12);position:relative;flex:none"><span style="position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:999px;background:#8A9196"></span></span></div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 14px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)"><span style="font-size:14px">Walnut zhoug <span class="mono" style="font-size:11px;color:#8A9196">first two free</span></span><span style="width:44px;height:26px;border-radius:999px;background:#F0832F;position:relative;flex:none"><span style="position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:999px;background:#17110B"></span></span></div>
+              </div></div>
+            <div style="position:absolute;left:20px;right:20px;bottom:36px;display:flex;align-items:center;gap:12px">
+              <div style="display:flex;align-items:center;gap:2px;flex:none;border-radius:14px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)"><span style="width:38px;height:44px;display:grid;place-items:center;color:#8A9196;font-size:18px">–</span><span class="mono" style="min-width:22px;text-align:center;font-size:14px">1</span><span style="width:38px;height:44px;display:grid;place-items:center;font-size:18px">+</span></div>
+              <span class="mono" style="flex:1;height:52px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;border-radius:16px;background:#F0832F;color:#17110B;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;box-shadow:0 16px 34px rgba(240,131,47,.28)"><span>Add to order</span><span>3 800 ֏</span></span>
+            </div>
+          </div>
+        </div>
+        <div class="home"><i></i></div>
+      </div></div>
+      <figcaption><b>02</b> — Build it · full-bleed carve</figcaption>
+    </figure>
+
+    <!-- ============ 3. ORDER ============ -->
+    <figure>
+      <div class="scale"><div class="dev">
+        <div class="island"></div>
+        <div class="status"><div class="t">9:41</div><div class="ic"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx=".7" fill="#fff"/><rect x="4.8" y="5" width="3.2" height="7" rx=".7" fill="#fff"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx=".7" fill="#fff"/><rect x="14.4" y="0" width="3.2" height="12" rx=".7" fill="#fff"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill="#fff"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z" fill="#fff"/><circle cx="8.5" cy="10.5" r="1.5" fill="#fff"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#fff" stroke-opacity=".35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill="#fff" fill-opacity=".4"/></svg></div></div>
+        <div class="scr" style="display:flex;flex-direction:column;gap:16px;padding:58px 20px 88px;background:radial-gradient(110% 40% at 50% 100%,rgba(240,131,47,.16),rgba(16,18,20,0) 62%),#101214">
+          <div style="display:flex;align-items:center;justify-content:space-between"><div style="width:42px;height:42px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10);display:grid;place-items:center"><svg width="9" height="15" viewBox="0 0 9 15" aria-hidden="true"><path d="M7.5 1L1.5 7.5l6 6.5" stroke="#EFE8E0" stroke-width="1.8" fill="none"/></svg></div><span class="mono" style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A9196">3 items</span></div>
+          <div><h2 style="margin:0;font-family:var(--display);font-weight:900;font-size:44px;line-height:.86;text-transform:uppercase">Your order</h2><p class="arm">Ձեր պատվերը · Երևանի կենտրոն</p></div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px"><span style="padding:13px 4px;text-align:center;border-radius:14px;background:rgba(240,131,47,.14);border:1px solid #F0832F;font-size:13px;font-weight:700;color:#FFB761">Delivery · 25 min</span><span style="padding:13px 4px;text-align:center;border-radius:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);font-size:13px;color:rgba(239,232,224,.8)">Pick up · 15 min</span></div>
+          <div style="display:flex;flex-direction:column" id="lines"></div>
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 15px;border-radius:16px;border:1px dashed rgba(240,131,47,.45);background:rgba(240,131,47,.06)"><span style="font-size:13px;color:rgba(239,232,224,.8)">Add a sauce, first one free</span><span class="mono" style="font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#F0832F">Pick</span></div>
+          <div style="display:flex;flex-direction:column;gap:9px;padding-top:14px;border-top:1px solid rgba(255,255,255,.09)">
+            <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:rgba(239,232,224,.6)"><span>Subtotal</span><span>8 600 ֏</span></div>
+            <div class="mono" style="display:flex;justify-content:space-between;font-size:12px;color:rgba(239,232,224,.6)"><span>Delivery, Kentron</span><span style="color:#FFB761">Free over 8 000 ֏</span></div>
+            <div style="display:flex;justify-content:space-between;align-items:baseline;padding-top:4px"><span style="font-family:var(--display);font-weight:900;font-size:28px;text-transform:uppercase">Total</span><span style="font-family:var(--display);font-weight:900;font-size:28px;color:#F0832F">8 600 ֏</span></div>
+          </div>
+          <div style="position:absolute;left:20px;right:20px;bottom:34px"><span class="mono" style="display:flex;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:16px;background:#F0832F;color:#17110B;font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;box-shadow:0 18px 38px rgba(240,131,47,.26)">Place order · card on arrival</span></div>
+        </div>
+        <div class="home"><i></i></div>
+      </div></div>
+      <figcaption><b>03</b> — Order · one screen to pay</figcaption>
+    </figure>
+
+    <!-- ============ 4. LIVE ============ -->
+    <figure>
+      <div class="scale"><div class="dev">
+        <div class="island"></div>
+        <div class="status"><div class="t">9:41</div><div class="ic"><svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx=".7" fill="#fff"/><rect x="4.8" y="5" width="3.2" height="7" rx=".7" fill="#fff"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx=".7" fill="#fff"/><rect x="14.4" y="0" width="3.2" height="12" rx=".7" fill="#fff"/></svg><svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill="#fff"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z" fill="#fff"/><circle cx="8.5" cy="10.5" r="1.5" fill="#fff"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" stroke="#fff" stroke-opacity=".35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/><path d="M25 4.5V8.5C25.8 8.2 26.5 7.2 26.5 6.5C26.5 5.8 25.8 4.8 25 4.5Z" fill="#fff" fill-opacity=".4"/></svg></div></div>
+        <div class="scr" style="display:flex;flex-direction:column;gap:20px;padding:58px 20px 94px;background:radial-gradient(100% 46% at 50% 20%,rgba(240,131,47,.24),rgba(16,18,20,0) 66%),#101214">
+          <span class="ember" style="left:14%;bottom:120px;width:5px;height:5px;background:#FFB761;animation-duration:5.2s"></span>
+          <span class="ember" style="left:38%;bottom:90px;width:4px;height:4px;background:#F0832F;animation-duration:6.4s;animation-delay:1.1s"></span>
+          <span class="ember" style="left:64%;bottom:140px;width:6px;height:6px;background:#FFB761;animation-duration:7.1s;animation-delay:2.3s"></span>
+          <span class="ember" style="left:82%;bottom:100px;width:4px;height:4px;background:#C1360F;animation-duration:5.8s;animation-delay:3.4s"></span>
+          <div style="display:flex;align-items:center;justify-content:space-between"><span class="mono" style="font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#8A9196">Order FC-4821</span><span class="mono" style="padding:6px 12px;border-radius:999px;background:rgba(240,131,47,.14);border:1px solid rgba(240,131,47,.4);font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#FFB761">Live</span></div>
+          <div class="slot" data-art="stack:live:0" style="border-radius:26px;height:236px;border:1px solid rgba(255,255,255,.09)">
+            <div style="position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(16,18,20,.1),rgba(16,18,20,.9));z-index:1"></div>
+            <p class="mono" style="position:absolute;left:16px;bottom:14px;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:rgba(239,232,224,.8);pointer-events:none;z-index:2">Spit no. 2 · beef shoulder · layer 41 of 60</p>
+          </div>
+          <div><h2 style="margin:0;font-family:var(--display);font-weight:900;font-size:46px;line-height:.86;text-transform:uppercase">It is on<br><span style="color:#F0832F">the spit.</span></h2><p style="margin:10px 0 0;font-size:14px;line-height:1.55;color:rgba(239,232,224,.66)">Carving starts when the rider is two minutes out, so it reaches you hot. We call before ringing the bell.</p></div>
+          <div style="display:flex;flex-direction:column;gap:14px">
+            <div style="display:flex;align-items:center;gap:14px"><span style="width:12px;height:12px;border-radius:999px;background:#F0832F;box-shadow:0 0 0 5px rgba(240,131,47,.2);flex:none"></span><div style="flex:1"><p style="font-size:14px;font-weight:700">Carved to order</p><p class="mono" style="margin:2px 0 0;font-size:10px;letter-spacing:.12em;color:#8A9196">21:04 · knife moved</p></div></div>
+            <div style="display:flex;align-items:center;gap:14px"><span style="width:12px;height:12px;border-radius:999px;background:rgba(255,255,255,.16);flex:none"></span><div style="flex:1"><p style="font-size:14px;font-weight:700;color:rgba(239,232,224,.7)">Rider leaves the counter</p><p class="mono" style="margin:2px 0 0;font-size:10px;letter-spacing:.12em;color:#8A9196">Est. 21:09</p></div></div>
+            <div style="display:flex;align-items:center;gap:14px"><span style="width:12px;height:12px;border-radius:999px;background:rgba(255,255,255,.16);flex:none"></span><div style="flex:1"><p style="font-size:14px;font-weight:700;color:rgba(239,232,224,.7)">At Amiryan St 12</p><p class="mono" style="margin:2px 0 0;font-size:10px;letter-spacing:.12em;color:#8A9196">Est. 21:26</p></div></div>
+          </div>
+          <div style="position:absolute;left:20px;right:20px;bottom:36px;display:flex;gap:10px"><span class="mono" style="flex:1;height:52px;display:grid;place-items:center;border-radius:16px;border:1px solid rgba(255,255,255,.16);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#EFE8E0">Call the kitchen</span><span class="mono" style="flex:1;height:52px;display:grid;place-items:center;border-radius:16px;background:#F0832F;color:#17110B;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase">Track rider</span></div>
+        </div>
+        <div class="home"><i></i></div>
+      </div></div>
+      <figcaption><b>04</b> — Live · the spit as the tracker</figcaption>
+    </figure>
+  </div>
+
+  <p class="foot">Every frame is painted in-browser from a seeded generator, no photography. Drop your own doner shots straight onto the screens to replace them.</p>
+</div>
+
+<script>
+'use strict';
+function rng(seed){ let a = seed >>> 0; return () => { a |= 0; a = a + 0x6D2B79F5 | 0; let x = Math.imul(a ^ a >>> 15, 1 | a); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; }; }
+const hash = s => { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; };
+const ART = {};
+function grain(ctx, W, H, r, n, a){ for (let i = 0; i < n; i++){ ctx.fillStyle = r() > .5 ? `rgba(255,220,180,${a})` : `rgba(0,0,0,${a * 1.4})`; ctx.fillRect(r() * W, r() * H, 1.2, 1.2); } }
+function ground(ctx, W, H, r, glow){
+  ctx.fillStyle = '#141719'; ctx.fillRect(0, 0, W, H);
+  const g = ctx.createRadialGradient(W * glow[0], H * glow[1], 4, W * glow[0], H * glow[1], W * .75);
+  g.addColorStop(0, 'rgba(240,131,47,.42)'); g.addColorStop(.35, 'rgba(193,54,15,.18)'); g.addColorStop(1, 'rgba(20,23,25,0)');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 90; i++){ ctx.fillStyle = `rgba(255,255,255,${.012 + r() * .02})`; ctx.fillRect(r() * W, r() * H, 2 + r() * 26, 1); }
+}
+function meatStrips(ctx, r, cx, cy, n, spread, base){
+  for (let i = 0; i < n; i++){
+    const a = (r() - .5) * 1.2, len = spread * (.5 + r() * .7), w = 5 + r() * 7;
+    const x = cx + (r() - .5) * spread * 1.1, y = cy + (r() - .5) * spread * .55;
+    const hue = base + (r() - .5) * 14, l = 22 + r() * 24;
+    ctx.save(); ctx.translate(x, y); ctx.rotate(a);
+    ctx.fillStyle = `hsl(${hue} 62% ${l}%)`; ctx.beginPath(); ctx.roundRect(-len / 2, -w / 2, len, w, w / 2); ctx.fill();
+    ctx.fillStyle = `hsl(${hue + 8} 80% ${l + 22}%)`; ctx.beginPath(); ctx.roundRect(-len / 2 + 2, -w / 2 + 1, len * .5, w * .32, 2); ctx.fill();
+    if (r() > .55){ ctx.fillStyle = 'rgba(20,10,5,.75)'; ctx.beginPath(); ctx.roundRect(len * (r() * .4 - .1), -w / 2, 3 + r() * 6, w, 2); ctx.fill(); }
+    ctx.restore();
+  }
+}
+function herbs(ctx, r, cx, cy, spread, n){ for (let i = 0; i < n; i++){ ctx.fillStyle = `hsl(${95 + r() * 30} 45% ${30 + r() * 20}%)`; ctx.beginPath(); ctx.ellipse(cx + (r() - .5) * spread, cy + (r() - .5) * spread * .6, 2.6, 1.3, r() * 3, 0, 7); ctx.fill(); } }
+function whiteDots(ctx, r, cx, cy, spread, n){ for (let i = 0; i < n; i++){ ctx.fillStyle = 'rgba(245,238,225,.85)'; ctx.beginPath(); ctx.arc(cx + (r() - .5) * spread, cy + (r() - .5) * spread * .6, 1.6 + r() * 2.4, 0, 7); ctx.fill(); } }
+function paint(id, kind, tone, W, H){
+  const key = id + kind + W;
+  if (ART[key]) return ART[key];
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const ctx = c.getContext('2d'); const r = rng(hash(id + kind));
+  const meatHue = [18, 8, 34, 12, 60, 16][tone % 6];
+  if (kind === 'wrap'){
+    ground(ctx, W, H, r, [.5, 1.05]);
+    ctx.save(); ctx.translate(W * .5, H * .56); ctx.rotate(-.55);
+    const L = W * .78, R = H * .26;
+    const lg = ctx.createLinearGradient(0, -R, 0, R); lg.addColorStop(0, '#E9CBA0'); lg.addColorStop(.55, '#D2A46F'); lg.addColorStop(1, '#8F5F35');
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.roundRect(-L / 2, -R, L, R * 2, R); ctx.fill();
+    for (let i = 0; i < 26; i++){ ctx.fillStyle = `rgba(90,45,15,${.15 + r() * .35})`; ctx.beginPath(); ctx.ellipse(-L / 2 + R * .6 + r() * (L - R * 1.4), (r() - .5) * R * 1.5, 3 + r() * 9, 2 + r() * 4, r(), 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,240,210,.35)'; ctx.beginPath(); ctx.roundRect(-L / 2 + 14, -R + 6, L * .5, R * .35, 6); ctx.fill();
+    ctx.save(); ctx.translate(L / 2 - R * .55, 0); ctx.beginPath(); ctx.ellipse(0, 0, R * .78, R * .92, 0, 0, 7); ctx.clip();
+    ctx.fillStyle = '#5A2A16'; ctx.fillRect(-R, -R, R * 2, R * 2);
+    meatStrips(ctx, r, 0, 0, 30, R * 1.6, meatHue);
+    if (tone === 4) herbs(ctx, r, 0, 0, R * 1.5, 22);
+    herbs(ctx, r, 0, R * .1, R * 1.4, 7); whiteDots(ctx, r, -R * .1, -R * .1, R * 1.2, 5);
+    if (tone === 3){ for (let i = 0; i < 6; i++){ ctx.fillStyle = '#D42A12'; ctx.beginPath(); ctx.arc((r() - .5) * R * 1.3, (r() - .5) * R * 1.3, 2.5 + r() * 2, 0, 7); ctx.fill(); } }
+    ctx.restore(); ctx.restore();
+  } else if (kind === 'plate'){
+    ground(ctx, W, H, r, [.5, .5]);
+    const cx = W * .5, cy = H * .55, R = Math.min(W, H) * .43;
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.beginPath(); ctx.ellipse(cx, cy + 10, R * 1.05, R * .95, 0, 0, 7); ctx.fill();
+    const pg = ctx.createRadialGradient(cx - R * .3, cy - R * .4, 2, cx, cy, R); pg.addColorStop(0, '#2C3034'); pg.addColorStop(1, '#15181A');
+    ctx.fillStyle = pg; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, R - 2, 0, 7); ctx.stroke();
+    if (tone === 2){ for (let i = 0; i < 160; i++){ ctx.fillStyle = `hsl(${42 + r() * 12} 70% ${72 + r() * 18}%)`; ctx.beginPath(); ctx.ellipse(cx + (r() - .5) * R * 1.3, cy + (r() - .3) * R * .9, 2.2, 1, r() * 3, 0, 7); ctx.fill(); } }
+    else if (tone === 0){ for (let i = 0; i < 26; i++){ ctx.fillStyle = `hsl(${44 + r() * 8} 85% ${58 + r() * 14}%)`; ctx.save(); ctx.translate(cx + (r() - .5) * R * 1.3, cy + (r() - .2) * R * .8); ctx.rotate((r() - .5) * 2); ctx.fillRect(-14, -2.2, 28, 4.4); ctx.restore(); } }
+    else { for (let i = 0; i < 40; i++){ ctx.fillStyle = `hsl(${100 + r() * 30} 40% ${25 + r() * 20}%)`; ctx.beginPath(); ctx.ellipse(cx + (r() - .5) * R * 1.4, cy + (r() - .3) * R * .9, 5, 2.4, r() * 3, 0, 7); ctx.fill(); } }
+    if (tone === 4){ herbs(ctx, r, cx, cy, R * 1.5, 50); for (let i = 0; i < 7; i++){ const x = cx + (r() - .5) * R, y = cy + (r() - .5) * R * .8; ctx.fillStyle = '#E8DCC0'; ctx.beginPath(); ctx.roundRect(x, y, 22, 12, 3); ctx.fill(); ctx.fillStyle = 'rgba(60,30,10,.7)'; ctx.fillRect(x + 1, y + 2, 20, 2); } }
+    else if (tone === 1){ for (let i = 0; i < 2; i++){ ctx.save(); ctx.translate(cx, cy - 6 + i * 16); ctx.rotate(-.35); ctx.fillStyle = `hsl(${meatHue} 55% 30%)`; ctx.beginPath(); ctx.roundRect(-R * .8, -8, R * 1.6, 16, 8); ctx.fill(); ctx.fillStyle = 'rgba(15,8,4,.7)'; for (let k = 0; k < 6; k++) ctx.fillRect(-R * .8 + k * R * .28, -8, 5, 16); ctx.restore(); } }
+    else if (tone === 3){ ctx.save(); ctx.translate(cx, cy - 4); ctx.rotate(.25); ctx.fillStyle = '#4A1F10'; ctx.beginPath(); ctx.roundRect(-R * .7, -R * .3, R * 1.4, R * .6, 10); ctx.fill(); const gl = ctx.createLinearGradient(0, -R * .3, 0, R * .3); gl.addColorStop(0, 'rgba(255,140,60,.55)'); gl.addColorStop(1, 'rgba(120,20,10,.2)'); ctx.fillStyle = gl; ctx.beginPath(); ctx.roundRect(-R * .7, -R * .3, R * 1.4, R * .6, 10); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,.6)'; for (let k = 0; k < 4; k++) ctx.fillRect(-R * .55 + k * R * .35, -R * .3, 6, R * .6); ctx.restore(); }
+    else meatStrips(ctx, r, cx, cy - 6, 30, R * 1.5, meatHue);
+    herbs(ctx, r, cx, cy, R * 1.4, 10); whiteDots(ctx, r, cx, cy, R * 1.2, 4);
+  } else if (kind === 'coal'){
+    ground(ctx, W, H, r, [.5, .9]);
+    for (let i = 0; i < 26; i++){ const x = r() * W, y = H * .5 + r() * H * .6, s = 14 + r() * 26; ctx.fillStyle = `hsl(${12 + r() * 10} 30% ${8 + r() * 8}%)`; ctx.beginPath(); ctx.moveTo(x, y); for (let k = 1; k < 6; k++){ const a = k / 6 * 6.28; ctx.lineTo(x + Math.cos(a) * s * (.7 + r() * .5), y + Math.sin(a) * s * (.6 + r() * .4)); } ctx.closePath(); ctx.fill(); ctx.strokeStyle = `rgba(255,${120 + r() * 60},40,${.35 + r() * .5})`; ctx.lineWidth = 1 + r() * 1.5; ctx.stroke(); }
+    const cx = W * .5, cy = H * .5;
+    if (tone === 0){ for (let i = 0; i < 4; i++){ ctx.strokeStyle = `hsl(${30 + r() * 10} 40% ${45 + r() * 15}%)`; ctx.lineWidth = 9; ctx.beginPath(); ctx.ellipse(cx + (i - 1.5) * 26, cy + (r() - .5) * 20, 22 + r() * 8, 12 + r() * 4, r() * .6, 0, 7); ctx.stroke(); ctx.strokeStyle = 'rgba(30,12,4,.8)'; ctx.lineWidth = 3; ctx.setLineDash([6, 14]); ctx.stroke(); ctx.setLineDash([]); } }
+    else if (tone === 1){ for (let i = 0; i < 12; i++){ ctx.save(); ctx.translate(cx + (r() - .5) * W * .6, cy + (r() - .5) * H * .4); ctx.rotate(r() * 6); ctx.fillStyle = `hsl(${38 + r() * 8} 60% ${60 + r() * 20}%)`; ctx.beginPath(); ctx.moveTo(-18, 12); ctx.lineTo(18, 8); ctx.lineTo(4, -16); ctx.closePath(); ctx.fill(); ctx.fillStyle = 'rgba(80,40,10,.5)'; ctx.beginPath(); ctx.arc(2, 2, 4, 0, 7); ctx.fill(); ctx.restore(); } }
+    else if (tone === 2){ for (let i = 0; i < 22; i++){ ctx.save(); ctx.translate(cx + (r() - .5) * W * .5, cy + (r() - .5) * H * .5); ctx.rotate((r() - .5) * 1.4 - .6); ctx.fillStyle = `hsl(${42 + r() * 10} 88% ${58 + r() * 16}%)`; ctx.beginPath(); ctx.roundRect(-30, -4, 60, 8, 3); ctx.fill(); ctx.fillStyle = 'rgba(120,60,10,.35)'; ctx.fillRect(-30, 1, 60, 3); ctx.restore(); } }
+    else if (tone === 3){ ctx.save(); ctx.translate(cx, cy); ctx.rotate(-.5); const g = ctx.createLinearGradient(-60, 0, 60, 0); g.addColorStop(0, '#2A1030'); g.addColorStop(.6, '#4A1D3D'); g.addColorStop(1, '#1A0A12'); ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(0, 0, 70, 30, 0, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(255,200,150,.6)'; ctx.beginPath(); ctx.ellipse(-20, -8, 24, 8, .1, 0, 7); ctx.fill(); herbs(ctx, r, 0, 0, 90, 8); whiteDots(ctx, r, 0, 0, 90, 5); ctx.restore(); }
+    else { for (let i = 0; i < 14; i++){ ctx.fillStyle = [`hsl(${90 + r() * 30} 40% 35%)`, '#C7D34A', '#7A9A3A', '#D8C27A'][i % 4]; ctx.beginPath(); ctx.arc(cx + (r() - .5) * W * .6, cy + (r() - .5) * H * .5, 8 + r() * 8, 0, 7); ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.35)'; ctx.stroke(); } }
+  } else if (kind === 'sauce'){
+    ground(ctx, W, H, r, [.5, .2]);
+    const cx = W * .5, cy = H * .55, R = Math.min(W, H) * .36;
+    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(cx, cy + 8, R * 1.05, R * .95, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = '#25292D'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.16)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, R - 1.5, 0, 7); ctx.stroke();
+    const col = [['#F3ECE0', '#D9CDBA'], ['#C93A1C', '#7E1E0C'], ['#7A1027', '#3E0813'], ['#5E7F2E', '#2F4A16']][tone % 4];
+    const sg = ctx.createRadialGradient(cx - R * .25, cy - R * .3, 2, cx, cy, R * .82); sg.addColorStop(0, col[0]); sg.addColorStop(1, col[1]);
+    ctx.fillStyle = sg; ctx.beginPath(); ctx.arc(cx, cy, R * .82, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 3; ctx.beginPath(); for (let a = 0; a < 12; a += .1) ctx.lineTo(cx + Math.cos(a) * a * 4.2, cy + Math.sin(a) * a * 3.6); ctx.stroke();
+    if (tone === 0){ ctx.fillStyle = 'rgba(200,180,120,.7)'; for (let i = 0; i < 12; i++){ ctx.fillRect(cx + (r() - .5) * R, cy + (r() - .5) * R, 2, 2); } }
+    if (tone === 2){ ctx.fillStyle = 'rgba(245,235,215,.9)'; for (let i = 0; i < 20; i++){ ctx.beginPath(); ctx.ellipse(cx + (r() - .5) * R * 1.2, cy + (r() - .5) * R * 1.2, 2, 1, r() * 3, 0, 7); ctx.fill(); } }
+    if (tone === 3) herbs(ctx, r, cx, cy, R * 1.3, 18);
+    if (tone === 1){ ctx.fillStyle = 'rgba(255,120,40,.6)'; for (let i = 0; i < 8; i++){ ctx.beginPath(); ctx.arc(cx + (r() - .5) * R * 1.2, cy + (r() - .5) * R * 1.2, 2 + r() * 2, 0, 7); ctx.fill(); } }
+    ctx.fillStyle = 'rgba(255,255,255,.28)'; ctx.beginPath(); ctx.ellipse(cx - R * .3, cy - R * .38, R * .22, R * .1, -.5, 0, 7); ctx.fill();
+  } else if (kind === 'drink'){
+    ground(ctx, W, H, r, [.5, .15]);
+    const cx = W * .5, top = H * .12, bot = H * .95, gw = W * .3;
+    const liq = [['#EDE7DA', '#CFC5B2'], ['#F0A22C', '#B85E10'], ['#F5C36A', '#D08A2A'], ['#3A2418', '#1A0E08'], ['#E9B94A', '#B7811E']][tone % 5];
+    ctx.fillStyle = 'rgba(0,0,0,.4)'; ctx.beginPath(); ctx.ellipse(cx, bot, gw * .8, 8, 0, 0, 7); ctx.fill();
+    ctx.fillStyle = 'rgba(255,255,255,.06)'; ctx.beginPath(); ctx.roundRect(cx - gw / 2, top, gw, bot - top, [6, 6, 14, 14]); ctx.fill();
+    const lg = ctx.createLinearGradient(cx - gw / 2, 0, cx + gw / 2, 0); lg.addColorStop(0, liq[1]); lg.addColorStop(.4, liq[0]); lg.addColorStop(1, liq[1]);
+    ctx.fillStyle = lg; ctx.beginPath(); ctx.roundRect(cx - gw / 2 + 3, top + (bot - top) * .18, gw - 6, (bot - top) * .82 - 3, [3, 3, 12, 12]); ctx.fill();
+    if (tone === 4){ ctx.fillStyle = '#F7F1E4'; ctx.beginPath(); ctx.roundRect(cx - gw / 2 + 3, top + (bot - top) * .18, gw - 6, (bot - top) * .1, 3); ctx.fill(); }
+    if (tone === 3){ ctx.fillStyle = '#5A3A22'; ctx.beginPath(); ctx.roundRect(cx - gw / 2 + 3, top + (bot - top) * .18, gw - 6, 6, 3); ctx.fill(); }
+    if (tone !== 3){ for (let i = 0; i < 3; i++){ ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.beginPath(); ctx.roundRect(cx - gw * .35 + r() * gw * .45, top + (bot - top) * (.22 + r() * .35), 16, 16, 4); ctx.fill(); } }
+    for (let i = 0; i < 40; i++){ ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.beginPath(); ctx.arc(cx - gw / 2 + 4 + r() * (gw - 8), top + 10 + r() * (bot - top - 20), .8 + r() * 1.4, 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(255,255,255,.22)'; ctx.fillRect(cx - gw / 2 + 5, top + 8, 3, bot - top - 20);
+    ctx.strokeStyle = 'rgba(255,255,255,.28)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.roundRect(cx - gw / 2, top, gw, bot - top, [6, 6, 14, 14]); ctx.stroke();
+    if (tone === 0 || tone === 2) herbs(ctx, r, cx, top + 6, gw * .5, 4);
+  } else if (kind === 'sweet'){
+    ground(ctx, W, H, r, [.5, .9]);
+    const cx = W * .5, cy = H * .5, R = Math.min(W, H) * .4;
+    ctx.fillStyle = '#25292D'; ctx.beginPath(); ctx.arc(cx, cy + 6, R, 0, 7); ctx.fill();
+    ctx.strokeStyle = 'rgba(255,255,255,.14)'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy + 6, R - 2, 0, 7); ctx.stroke();
+    if (tone === 0){ for (let i = 0; i < 4; i++){ ctx.fillStyle = `hsl(38 55% ${82 - i * 5}%)`; ctx.beginPath(); ctx.ellipse(cx, cy + 14 - i * 12, R * (.62 - i * .12), R * (.32 - i * .05), 0, 0, 7); ctx.fill(); } for (let i = 0; i < 40; i++){ ctx.fillStyle = 'rgba(160,110,50,.8)'; ctx.fillRect(cx + (r() - .5) * R, cy + (r() - .5) * R * .6, 2, 2); } ctx.strokeStyle = 'rgba(230,160,40,.8)'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(cx - R * .5, cy - 8); ctx.bezierCurveTo(cx, cy + 20, cx, cy - 20, cx + R * .5, cy + 8); ctx.stroke(); }
+    else { for (let i = 0; i < 4; i++){ const x = cx + (i % 2 ? 1 : -1) * R * .35, y = cy + (i < 2 ? -1 : 1) * R * .3; const g = ctx.createRadialGradient(x - 6, y - 6, 2, x, y, R * .34); g.addColorStop(0, '#FFC26A'); g.addColorStop(1, '#C8641C'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, R * .32, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(40,10,0,.6)'; ctx.beginPath(); ctx.ellipse(x, y, R * .12, R * .06, .4, 0, 7); ctx.fill(); ctx.fillStyle = 'rgba(0,0,0,.45)'; ctx.fillRect(x - R * .3, y - 2, R * .6, 3); } whiteDots(ctx, r, cx, cy, R * 1.2, 5); }
+  } else if (kind === 'stack'){
+    ground(ctx, W, H, r, [.5, .5]);
+    const cx = W * .5; for (let i = 0; i < 60; i++){ const y = H * .08 + i * (H * .84 / 60), w = W * (.34 + Math.sin(i / 60 * 3.14) * .3); ctx.fillStyle = `hsl(${meatHue + (r() - .5) * 20} ${50 + r() * 20}% ${22 + r() * 22}%)`; ctx.beginPath(); ctx.roundRect(cx - w / 2 + (r() - .5) * 10, y, w, H * .84 / 60 + 1.5, 2); ctx.fill(); if (i % 5 === 0){ ctx.fillStyle = 'rgba(255,220,180,.35)'; ctx.fillRect(cx - w / 2 + 6, y, w * .5, 1); } }
+    ctx.fillStyle = 'rgba(0,0,0,.55)'; ctx.fillRect(cx - 4, 0, 8, H); ctx.fillStyle = '#B7BCC1'; ctx.fillRect(cx - 1.5, 0, 3, H);
+  } else if (kind === 'fire'){
+    ctx.fillStyle = '#0B0C0D'; ctx.fillRect(0, 0, W, H);
+    for (let i = 0; i < 70; i++){ const x = r() * W, y = H * .35 + r() * H * .7, h = 60 + r() * H * .55, w = 10 + r() * 30; const g = ctx.createLinearGradient(0, y - h, 0, y); g.addColorStop(0, 'rgba(255,199,112,0)'); g.addColorStop(.5, `rgba(240,131,47,${.25 + r() * .3})`); g.addColorStop(1, `rgba(140,33,8,${.5 + r() * .4})`); ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(x - w / 2, y); ctx.quadraticCurveTo(x - w * .1, y - h * .6, x, y - h); ctx.quadraticCurveTo(x + w * .1, y - h * .6, x + w / 2, y); ctx.fill(); }
+    for (let i = 0; i < 120; i++){ ctx.fillStyle = `rgba(255,${160 + r() * 80},${60 + r() * 60},${.4 + r() * .6})`; ctx.beginPath(); ctx.arc(r() * W, r() * H, .8 + r() * 1.8, 0, 7); ctx.fill(); }
+    ctx.fillStyle = 'rgba(0,0,0,.35)'; ctx.fillRect(0, 0, W, H * .3);
+  } else if (kind === 'coals'){
+    ground(ctx, W, H, r, [.5, .7]);
+    for (let i = 0; i < 90; i++){ const x = r() * W, y = r() * H, s = 22 + r() * 40; ctx.fillStyle = `hsl(${12 + r() * 10} 30% ${7 + r() * 8}%)`; ctx.beginPath(); ctx.moveTo(x, y); for (let k = 1; k < 7; k++){ const a = k / 7 * 6.28; ctx.lineTo(x + Math.cos(a) * s * (.7 + r() * .5), y + Math.sin(a) * s * (.6 + r() * .4)); } ctx.closePath(); ctx.fill(); ctx.strokeStyle = `rgba(255,${110 + r() * 80},40,${.3 + r() * .6})`; ctx.lineWidth = 1 + r() * 2.5; ctx.stroke(); }
+    const g = ctx.createRadialGradient(W * .5, H * .6, 10, W * .5, H * .6, W * .6); g.addColorStop(0, 'rgba(255,170,80,.35)'); g.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  } else if (kind === 'wheel'){
+    ground(ctx, W, H, r, [.5, .5]);
+    const cx = W * .5, cy = H * .5, R = Math.min(W, H) * .38; const cols = ['#F0832F', '#191C1F', '#C1360F', '#191C1F', '#FFB761', '#191C1F'];
+    for (let i = 0; i < 6; i++){ ctx.fillStyle = cols[i]; ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R, i * 1.047 - 1.57, (i + 1) * 1.047 - 1.57); ctx.closePath(); ctx.fill(); }
+    ctx.strokeStyle = 'rgba(240,131,47,.5)'; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx, cy, R + 4, 0, 7); ctx.stroke();
+    ctx.fillStyle = '#101214'; ctx.beginPath(); ctx.arc(cx, cy, R * .22, 0, 7); ctx.fill();
+  }
+  const v = ctx.createRadialGradient(W / 2, H / 2, Math.min(W, H) * .35, W / 2, H / 2, Math.max(W, H) * .8); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.55)'); ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  grain(ctx, W, H, r, Math.round(W * H / 90), .08);
+  return ART[key] = c.toDataURL('image/webp', .86);
+}
+
+// category tiles (home screen)
+const CAT_TILES = [['D','Doner',true],['P','Plates'],['C','Coals'],['S','Sauce'],['B','Drink']];
+document.getElementById('cats').insertAdjacentHTML('afterbegin', CAT_TILES.map(([l, n, on]) => on
+  ? `<div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 4px;border-radius:16px;background:linear-gradient(180deg,rgba(240,131,47,.26),rgba(240,131,47,.06));border:1px solid rgba(240,131,47,.5)"><span style="width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,rgba(255,183,97,.5),rgba(193,54,15,.5));border:1px solid rgba(255,183,97,.5);font-family:var(--display);font-weight:900;font-size:16px;line-height:1;color:#FFB761">${l}</span><span class="mono" style="font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#FFB761">${n}</span></div>`
+  : `<div style="display:flex;flex-direction:column;align-items:center;gap:8px;padding:10px 4px;border-radius:16px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09)"><span style="width:32px;height:32px;border-radius:999px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,rgba(255,255,255,.10),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.12);font-family:var(--display);font-weight:900;font-size:16px;line-height:1;color:#EFE8E0">${l}</span><span class="mono" style="font-size:8.5px;letter-spacing:.1em;text-transform:uppercase;color:#8A9196">${n}</span></div>`).join(''));
+// order lines
+const LINES = [['01','The Firecraft','3 800 ֏','In lavash · medium heat · extra meat · walnut zhoug',true],['02','Ararat Lamb','3 400 ֏','In lavash · hot · pomegranate chili',true],['03','Fries, beef fat','1 400 ֏','Twice cooked · spit-fat finish',false]];
+document.getElementById('lines').insertAdjacentHTML('afterbegin', LINES.map(([n, name, price, sub, stp]) => `<div style="display:flex;gap:12px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.09)"><span class="mono" style="width:58px;height:58px;flex:none;border-radius:14px;display:grid;place-items:center;background:radial-gradient(circle at 50% 26%,rgba(255,183,97,.30),rgba(193,54,15,.34));border:1px solid rgba(255,183,97,.28);font-size:10px;letter-spacing:.1em;color:#FFB761">${n}</span><div style="flex:1;min-width:0"><div style="display:flex;justify-content:space-between;gap:10px"><p style="font-size:14.5px;font-weight:700">${name}</p><span class="mono" style="font-size:13px;color:#F0832F">${price}</span></div><p style="margin:4px 0 0;font-size:12px;color:rgba(239,232,224,.5);line-height:1.4">${sub}</p>${stp ? '<div style="display:flex;align-items:center;gap:2px;margin-top:8px;width:max-content;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.10)"><span style="width:30px;height:30px;display:grid;place-items:center;color:#8A9196">–</span><span class="mono" style="min-width:18px;text-align:center;font-size:12.5px">1</span><span style="width:30px;height:30px;display:grid;place-items:center">+</span></div>' : ''}</div></div>`).join(''));
+// fill slots with generated art
+document.querySelectorAll('.slot[data-art]').forEach(el => {
+  const [kind, id, tone] = el.dataset.art.split(':');
+  const r = el.getBoundingClientRect(); const W = Math.max(160, Math.round(r.width) * 2), H = Math.max(120, Math.round(r.height) * 2);
+  const img = new Image(); img.alt = ''; img.src = paint('scr-' + id, kind, Number(tone), Math.min(W, 1200), Math.min(H, 1200)); el.prepend(img);
+  // drop your own photo onto any frame
+  el.addEventListener('dragover', e => { e.preventDefault(); el.classList.add('drag'); });
+  el.addEventListener('dragleave', () => el.classList.remove('drag'));
+  el.addEventListener('drop', e => { e.preventDefault(); el.classList.remove('drag'); const f = e.dataTransfer.files[0]; if (f && f.type.startsWith('image/')){ const rd = new FileReader(); rd.onload = () => { img.src = rd.result; }; rd.readAsDataURL(f); } });
+});
+// board options (the design's props: armenian, showOffer)
+document.getElementById('opt-arm').addEventListener('change', e => document.body.classList.toggle('armenian', e.target.checked));
+document.getElementById('opt-offer').addEventListener('change', e => document.body.classList.toggle('offer', e.target.checked));
+</script>
+</body>
+</html>
